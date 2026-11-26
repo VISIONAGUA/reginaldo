@@ -723,9 +723,29 @@
   #confetti.on{display:block}
 
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* BLOQUEIO ADMINISTRATIVO E-BANK / VISION ÁGUA */
+#vision-access-lock{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0%,#123b55 0%,#081522 48%,#050b12 100%);color:#eef7ff;font-family:Inter,system-ui,sans-serif;text-align:center}
+#vision-access-lock.is-active{display:flex}
+#vision-access-lock .lock-card{width:min(100%,480px);padding:36px 28px;border:1px solid rgba(130,190,220,.22);border-radius:24px;background:rgba(12,29,44,.94);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+#vision-access-lock .lock-icon{width:66px;height:66px;margin:0 auto 22px;border-radius:20px;display:grid;place-items:center;background:rgba(245,158,11,.14);color:#fbbf4d;font-size:30px}
+#vision-access-lock h2{margin:0 0 12px;font-size:23px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+#vision-access-lock p{margin:0;color:#b9cddd;font-size:14px;line-height:1.7}
+#vision-access-lock .lock-foot{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7895aa}
+
 </style>
 </head>
 <body>
+
+<div id="vision-access-lock" role="alertdialog" aria-modal="true" aria-labelledby="vision-lock-title" aria-describedby="vision-lock-message">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true">&#9888;</div>
+    <h2 id="vision-lock-title">Acesso temporariamente suspenso</h2>
+    <p id="vision-lock-message">O acesso a este painel foi suspenso preventivamente para conferência das movimentações financeiras e dos parâmetros de recebimento cadastrados. A liberação será restabelecida após a conclusão da validação administrativa.</p>
+    <div class="lock-foot">Vision Água · Controle de segurança e conformidade</div>
+  </div>
+</div>
+
 
 <!-- ===== SPLASH ===== -->
 <div id="boot" class="boot">
@@ -1603,6 +1623,15 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+// Bloqueio administrativo apenas da interface. Não desativa a máquina,
+// não interrompe o ESP32/Firebase e não revoga credenciais ou tokens.
+const VISION_ACCESS_LOCK = true;
+if (VISION_ACCESS_LOCK) {
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('vision-access-lock')?.classList.add('is-active');
+}
+
 // ================= FIREBASE =================
 const firebaseConfig = {
   apiKey: "AIzaSyCExoNl73IDiqnP5tdZpiQYfVgNSSNEOQA",
