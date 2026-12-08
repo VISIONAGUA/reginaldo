@@ -725,36 +725,8 @@
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<style id="ebank-api-suspension-style">
-  #ebank-api-suspension{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0%,#123b59 0%,#081522 52%,#050b12 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f8fc;text-align:center}
-  #ebank-api-suspension.is-active{display:flex}
-  #ebank-api-suspension .ebank-panel{width:min(100%,490px);padding:36px 28px 30px;border:1px solid rgba(130,190,225,.2);border-radius:24px;background:linear-gradient(160deg,rgba(19,42,62,.97),rgba(9,23,37,.98));box-shadow:0 24px 80px rgba(0,0,0,.48);animation:ebankIn .45s ease-out both}
-  #ebank-api-suspension .ebank-icon{width:68px;height:68px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:rgba(239,68,68,.13);border:1px solid rgba(248,113,113,.25);color:#ff8585;font-size:32px;font-weight:800}
-  #ebank-api-suspension h1{margin:0 0 13px;font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.04em}
-  #ebank-api-suspension p{margin:0;color:#c1d0de;font-size:14px;line-height:1.75}
-  #ebank-api-suspension .ebank-foot{display:block;margin-top:25px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);color:#7f9bb2;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-  @keyframes ebankIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-</style>
 </head>
 <body>
-<div id="ebank-api-suspension" role="alertdialog" aria-modal="true" aria-labelledby="ebank-api-title" aria-describedby="ebank-api-description">
-  <section class="ebank-panel">
-    <div class="ebank-icon" aria-hidden="true">!</div>
-    <h1 id="ebank-api-title">API cadastrada suspensa</h1>
-    <p id="ebank-api-description">Sua API cadastrada foi temporariamente suspensa por não estar em conformidade com os parâmetros de recebimento e as condições operacionais previamente estabelecidos.</p>
-    <span class="ebank-foot">E-bank Enterprise · Segurança e conformidade operacional</span>
-  </section>
-</div>
-<script id="ebank-api-suspension-control">
-  // Bloqueio visual da interface. Não suspende a API no provedor nem altera o ESP32, a bomba ou as regras do Firebase.
-  const EBANK_API_SUSPENSION_ENABLED = true;
-  if (EBANK_API_SUSPENSION_ENABLED) {
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    document.getElementById('ebank-api-suspension')?.classList.add('is-active');
-  }
-</script>
-
 
 <!-- ===== SPLASH ===== -->
 <div id="boot" class="boot">
